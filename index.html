@@ -39,8 +39,6 @@
 
     <button id="restart">Restart</button>
 
-    <br><br>
-
     <div id="box"></div>
 
 <script>
@@ -53,36 +51,39 @@ const restart = document.getElementById("restart");
 let score = 0;
 let time = 30;
 
+let colors = ["red","blue","green","yellow","purple","orange","pink","cyan"];
+
 let timer = setInterval(function () {
 
     time--;
     timerText.innerHTML = time + "s";
 
-    if (time == 0) {
+    if (time <= 0) {
         clearInterval(timer);
-        alert("⏰ Game Over!\nmade by ismail\nYour score: " + score);
+        alert("⏰ Game Over!\nYour score: " + score);
     }
 
 }, 1000);
 
 box.onclick = function () {
 
-    if (time == 0) {
-        return;
-    }
+    if (time <= 0) return;
 
     score++;
     scoreText.innerHTML = score;
-
-    if (score == 25) {
-        alert("🎉 You have won!");
-    }
 
     let x = Math.random() * (window.innerWidth - 50);
     let y = Math.random() * (window.innerHeight - 50);
 
     box.style.left = x + "px";
     box.style.top = y + "px";
+
+    let randomColor = Math.floor(Math.random() * colors.length);
+    box.style.backgroundColor = colors[randomColor];
+
+    if (score == 25) {
+        alert("🎉 You Win!");
+    }
 };
 
 restart.onclick = function () {
